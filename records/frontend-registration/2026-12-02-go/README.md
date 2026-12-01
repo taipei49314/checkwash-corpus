@@ -15,10 +15,13 @@ with a parent reachable from each pin, comparing each to its first parent.
 Apply the same window rule to both groups. A short history or an unavailable
 pin is recorded as a shortfall without substitution.
 
-Proposed eventual draw: two of the four reserve candidates, leaving two in
-reserve. Use `corpus.holdout.draw` with the sorted eligible catalogue IDs and
-the full lower-case merge commit SHA of this registration PR as the public
-prior seed. Freeze the eligible frame before calculating the draw. Exclude
+Proposed eventual draw: two of the four reserve candidates, leaving two if
+all four qualify. Use `corpus.holdout.draw` with the sorted eligible
+catalogue IDs. The public seed is the full lower-case merge SHA of the PR
+that first freezes the *final audited frame* on `main`. That PR must record
+the disposition of all four reserve candidates and the resulting eligible
+IDs before merge. This candidate registration supplies the seed only if
+it also freezes that final frame. Exclude
 the tuning repositories permanently from this draw. If fewer than two
 candidates qualify, record the shortfall and stop without replacement.
 
@@ -62,3 +65,9 @@ two designated tuning sources, four reserve candidates and zero eligible
 Go sources. Both waves start with `include: false`, so default corpus
 operations skip them. No selection seed has been resolved, no draw has
 been made and no engine has run on either group for this registration.
+
+The source plan initially referred to the merge SHA of this registration.
+Before either a seed or a draw existed, that wording was narrowed to the
+merge that fixes the final audited frame, so no known seed precedes the
+remaining exposure decisions. Membership, pins, window and draw size
+remain those of the original plan.
