@@ -59,6 +59,10 @@ all prior developers, sessions or external measurements. The four
 review and its scope for each source before marking it eligible. Newly
 found exposure excludes that repository, even if the pin changes.
 
+The extended [exposure review](EXPOSURE.md) records the additional history
+and local-manifest searches and the open human-disclosure question for each
+of the four reserve candidates.
+
 Run `python -m corpus holdout --wave wave3-go-reserve --verbose` to inspect
 eligibility without reading candidate histories. This registration yields
 two designated tuning sources, four reserve candidates and zero eligible
