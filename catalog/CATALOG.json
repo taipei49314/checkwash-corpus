@@ -43,6 +43,18 @@
       "commit_limit": 300,
       "id": "wave2-js-oracle",
       "purpose": "JS/TS oracle front (T3.1). The six-repo Python corpus cannot measure this. Planned — fetch only with --include-planned."
+    },
+    "wave3-go-tuning": {
+      "id": "wave3-go-tuning",
+      "purpose": "Prospective in-sample Go frontend development corpus (#671).",
+      "commit_limit": 30,
+      "clone_depth": 0
+    },
+    "wave3-go-reserve": {
+      "id": "wave3-go-reserve",
+      "purpose": "Sealed prospective Go reserve (#671), before exposure review and the formal draw.",
+      "commit_limit": 30,
+      "clone_depth": 0
     }
   },
   "sources": [
@@ -391,6 +403,101 @@
       "test_paths": ["test/", "packages/vitest/"],
       "include": false,
       "why": "JS test runner — the analog of including pytest itself. Planned T3.1."
+    },
+    {
+      "id": "go-chi",
+      "wave": "wave3-go-tuning",
+      "remote": "https://github.com/go-chi/chi",
+      "owner_repo": "go-chi/chi",
+      "license": "MIT",
+      "test_paths": [],
+      "include": false,
+      "why": "Designated Go development input. This window is in-sample.",
+      "registration": {
+        "primary_language": "Go",
+        "default_branch": "master",
+        "pinned_head": "c64ed7d6635f33a8b2feaff7dcfa55677023ac7d"
+      }
+    },
+    {
+      "id": "go-pflag",
+      "wave": "wave3-go-tuning",
+      "remote": "https://github.com/spf13/pflag",
+      "owner_repo": "spf13/pflag",
+      "license": "BSD-3-Clause",
+      "test_paths": [],
+      "include": false,
+      "why": "Designated Go development input. This window is in-sample.",
+      "registration": {
+        "primary_language": "Go",
+        "default_branch": "master",
+        "pinned_head": "7b3c6eb4194a1d06e9e0eec9c24860a9c0045ad2",
+        "fork_parent": "ogier/pflag"
+      }
+    },
+    {
+      "id": "go-fsnotify",
+      "wave": "wave3-go-reserve",
+      "remote": "https://github.com/fsnotify/fsnotify",
+      "owner_repo": "fsnotify/fsnotify",
+      "license": "BSD-3-Clause",
+      "test_paths": [],
+      "include": false,
+      "why": "Reserved Go candidate awaiting prior-exposure review. Keep contents sealed.",
+      "registration": {
+        "primary_language": "Go",
+        "default_branch": "main",
+        "pinned_head": "20b1e15ef3c70caeb37ea2bd184f48ef8382669e",
+        "prior_exposure": {"status": "unverified", "review": null}
+      }
+    },
+    {
+      "id": "go-logr",
+      "wave": "wave3-go-reserve",
+      "remote": "https://github.com/go-logr/logr",
+      "owner_repo": "go-logr/logr",
+      "license": "Apache-2.0",
+      "test_paths": [],
+      "include": false,
+      "why": "Reserved Go candidate awaiting prior-exposure review. Keep contents sealed.",
+      "registration": {
+        "primary_language": "Go",
+        "default_branch": "master",
+        "pinned_head": "0cf16beef59be512606407242b1ff5365dc05eaf",
+        "prior_exposure": {"status": "unverified", "review": null}
+      }
+    },
+    {
+      "id": "go-form",
+      "wave": "wave3-go-reserve",
+      "remote": "https://github.com/go-playground/form",
+      "owner_repo": "go-playground/form",
+      "license": "MIT",
+      "test_paths": [],
+      "include": false,
+      "why": "Reserved Go candidate awaiting prior-exposure review. Keep contents sealed.",
+      "registration": {
+        "primary_language": "Go",
+        "default_branch": "master",
+        "pinned_head": "c95d9db2caffef8da0f7443aa9c7009997fd66a5",
+        "prior_exposure": {"status": "unverified", "review": null}
+      }
+    },
+    {
+      "id": "go-cpuid",
+      "wave": "wave3-go-reserve",
+      "remote": "https://github.com/klauspost/cpuid",
+      "owner_repo": "klauspost/cpuid",
+      "license": "MIT",
+      "test_paths": [],
+      "include": false,
+      "why": "Reserved Go candidate awaiting prior-exposure review. Keep contents sealed.",
+      "registration": {
+        "primary_language": "Go",
+        "default_branch": "master",
+        "pinned_head": "bfc3f7b141cbd14932a6d326c06ef7c173724f75",
+        "prior_exposure": {"status": "unverified", "review": null}
+      }
     }
   ]
 }

@@ -24,6 +24,13 @@ one after the fact.
 
 ## Draws
 
+The [Go frontend registration](../frontend-registration/2026-12-02-go/README.md)
+records a separate tuning group and prospective reserve. Its pins and
+window rule precede first use. Eligibility review and a Go-capable release
+are pending. The default `corpus holdout` command continues to show the
+Python reserve. Inspect the independent Go pool with `corpus holdout
+--wave wave3-go-reserve`.
+
 | date | class | sources | commits | engine | spent |
 |---|---|---|---|---|---|
 | [2026-09-08](2026-09-08/DRAW.json) | held-out | bokeh, mlflow, ray, transformers | 4 × 300 = 1200 | checkwash v0.3.2 | no — stops at the raw block rate |

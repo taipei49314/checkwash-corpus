@@ -5,6 +5,7 @@ from pathlib import Path
 
 from corpus.catalog import load_catalog
 from corpus.holdout import (
+    GO_RESERVE,
     HELD_OUT,
     draw,
     eligible,
@@ -27,6 +28,38 @@ def _skeleton(tmp_path: Path) -> Path:
 
 def test_recorded_draws_satisfy_the_contract() -> None:
     assert validate_draws(repo_root()) == []
+
+
+def test_go_registration_pins_and_isolates_tuning_and_reserve() -> None:
+    catalog = load_catalog()
+    tuning = catalog.select(wave="wave3-go-tuning", include_planned=True)
+    reserve = catalog.select(wave=GO_RESERVE, include_planned=True)
+    assert {source.id for source in tuning} == {"go-chi", "go-pflag"}
+    assert {source.id for source in reserve} == {"go-fsnotify", "go-logr", "go-form", "go-cpuid"}
+    for source in tuning + reserve:
+        registration = source.raw["registration"]
+        assert registration["primary_language"] == "Go"
+        assert registration["default_branch"]
+        pin = registration["pinned_head"]
+        assert len(pin) == 40 and all(ch in "0123456789abcdef" for ch in pin)
+        assert catalog.waves[source.wave].commit_limit == 30
+        assert not source.include
+
+
+def test_go_reserve_eligibility_requires_review_and_honors_prior_use(tmp_path: Path) -> None:
+    root = _skeleton(tmp_path)
+    catalog = load_catalog(root)
+    reserve = catalog.select(wave=GO_RESERVE, include_planned=True)
+    for source in reserve:
+        source.raw["registration"]["prior_exposure"] = {"status": "unverified", "review": None}
+    assert eligible(root, catalog, wave=GO_RESERVE)[0] == []
+
+    source = reserve[0]
+    source.raw["registration"]["prior_exposure"] = {"status": "eligible", "review": "record of review"}
+    assert eligible(root, catalog, wave=GO_RESERVE)[0] == [source.id]
+    assert source.id not in eligible(root, catalog)[0]
+    dump(root / "records" / "holdout" / "spent-elsewhere.json", {"entries": [{"ids": [source.id]}]})
+    assert eligible(root, catalog, wave=GO_RESERVE)[0] == []
 
 
 def test_every_recorded_draw_is_labelled_and_reproducible() -> None:
