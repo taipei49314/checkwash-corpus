@@ -96,7 +96,7 @@ def cmd_holdout(args: argparse.Namespace) -> int:
     from corpus.holdout import draw, eligible, iter_draw_dirs, load_draw
 
     root = Path(args.root).resolve() if args.root else repo_root()
-    pool, excluded = eligible(root)
+    pool, excluded = eligible(root, wave=args.wave)
 
     for draw_dir in iter_draw_dirs(root):
         record = load_draw(draw_dir)
@@ -255,6 +255,9 @@ def build_parser() -> argparse.ArgumentParser:
         "holdout",
         help="the unspent held-out reserve, and what a (seed, count) would draw",
     )
+    from corpus.holdout import ELIGIBLE_WAVE, RESERVE_WAVES
+
+    ho.add_argument("--wave", choices=RESERVE_WAVES, default=ELIGIBLE_WAVE, help="registered reserve to inspect")
     ho.add_argument("-v", "--verbose", action="store_true", help="also print why each id is excluded")
     ho.add_argument("--seed", default=None, help="recompute a draw from this seed")
     ho.add_argument("--count", type=int, default=6)

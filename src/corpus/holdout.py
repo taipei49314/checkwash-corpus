@@ -26,9 +26,10 @@ SPENT_ELSEWHERE_NAME = "spent-elsewhere.json"
 HELD_OUT = "held-out"
 IN_SAMPLE = "in-sample"
 
-# Only wave1 was catalogued as unspent reserve. Wave 0 is in-sample since
-# 2026-07-30; wave 2 is planned and not fetched.
+# The Python reserve remains the default for historical and existing callers.
 ELIGIBLE_WAVE = "wave1-mock-power"
+GO_RESERVE = "wave3-go-reserve"
+RESERVE_WAVES = (ELIGIBLE_WAVE, GO_RESERVE)
 
 DRAW_REQUIRED = (
     "class",
@@ -105,8 +106,10 @@ def drawn_ids(root: Path) -> set[str]:
     return ids
 
 
-def eligible(root: Path | None = None, catalog=None) -> tuple[list[str], dict[str, str]]:
+def eligible(root: Path | None = None, catalog=None, *, wave: str = ELIGIBLE_WAVE) -> tuple[list[str], dict[str, str]]:
     """Return (sorted eligible ids, {excluded id: reason})."""
+    if wave not in RESERVE_WAVES:
+        raise ValueError(f"not a reserve wave: {wave}")
     root = root or repo_root()
     if catalog is None:
         from corpus.catalog import load_catalog
@@ -121,8 +124,11 @@ def eligible(root: Path | None = None, catalog=None) -> tuple[list[str], dict[st
     keep: list[str] = []
     excluded: dict[str, str] = {}
     for source in catalog.sources:
-        if source.wave != ELIGIBLE_WAVE:
-            excluded[source.id] = f"wave {source.wave} is not held-out reserve"
+        if source.wave != wave:
+            if wave == ELIGIBLE_WAVE:
+                excluded[source.id] = f"wave {source.wave} is not held-out reserve"
+            else:
+                excluded[source.id] = f"wave {source.wave} is outside reserve {wave}"
         elif source.id in field:
             excluded[source.id] = "spent by a field run (SPEC 10.1)"
         elif source.id in swept:
@@ -132,6 +138,11 @@ def eligible(root: Path | None = None, catalog=None) -> tuple[list[str], dict[st
         elif source.id in elsewhere:
             excluded[source.id] = "swept by a measurement recorded elsewhere (SPEC 10.1)"
         else:
+            if wave == GO_RESERVE:
+                review = source.raw.get("registration", {}).get("prior_exposure", {})
+                if review.get("status") != "eligible" or not review.get("review"):
+                    excluded[source.id] = "prior exposure unverified for the Go reserve"
+                    continue
             keep.append(source.id)
     return sorted(keep), excluded
 
